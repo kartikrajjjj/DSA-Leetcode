@@ -1,19 +1,20 @@
 
-    //Tabulation DP
+    //optimal O(1) space
 
 class Solution {
 public:
 
     int climbStairs(int n) {
         if(n<=3) return n;
-        vector<int> dp(n+1,-1);
-        for(int i=0;i<=3;i++){
-            dp[i]=i;
-        }
+        int prev2=2;
+        int prev=3;
+        int curr=-1;
         for(int i=4;i<=n;i++){
-            dp[i]=dp[i-1] + dp[i-2];
+            curr=prev2+prev;
+            prev2=prev;
+            prev=curr;
         }
-        return dp[n];
+        return curr;
 
     }
 };
