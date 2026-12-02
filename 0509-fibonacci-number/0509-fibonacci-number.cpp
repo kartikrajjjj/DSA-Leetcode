@@ -1,9 +1,14 @@
-//building recurssion basics curretly. Will solve by DP later
 class Solution {
 public:
-    int fib(int n) {
+
+    int fibo(int n, vector<int> &dp){
         if(n==0 || n==1) return n;
-        else if(n==2) return 1;
-        return fib(n-1) + fib(n-2);
-    } 
+        if(dp[n]!=-1) return dp[n];
+        return dp[n]=fibo(n-1,dp)+ fibo(n-2,dp);
+    }
+
+    int fib(int n) {
+        vector<int> dp(n+1,-1);
+        return fibo(n,dp);
+    }
 };
