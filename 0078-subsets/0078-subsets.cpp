@@ -3,7 +3,7 @@ public:
 
     vector<vector<int>> ans;
 
-    void helper(int index, vector<int> &nums, vector<int> temp){
+    void helper(int index, vector<int> &nums, vector<int> &temp){
         if(index==nums.size()){
             ans.push_back(temp);
             return;
