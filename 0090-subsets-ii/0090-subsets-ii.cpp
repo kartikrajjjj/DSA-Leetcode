@@ -12,14 +12,15 @@ public:
         helper(nums,index+1,temp);
 
         temp.pop_back();
-        int next=index+1;
 
-        while(next<nums.size() && nums[next]==nums[next-1]){
+        int next=index+1;
+        while(next < nums.size() && nums[next]==nums[index]){
             next++;
         }
         helper(nums,next,temp);
+
     }
- 
+
     vector<vector<int>> subsetsWithDup(vector<int>& nums) {
         sort(nums.begin(),nums.end());
         vector<int> temp;
